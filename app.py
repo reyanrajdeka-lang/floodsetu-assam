@@ -1,6 +1,6 @@
 """FloodSetu: a small, dependency-free local preparedness web app."""
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from pathlib import Path
+import os
 
 PAGE = r'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -47,7 +47,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    address = ("127.0.0.1", 8000)
+    host = "0.0.0.0"
+    port = int(os.environ.get("PORT", 8000))
+    address = (host, port)
     print(f"FloodSetu running at http://{address[0]}:{address[1]}")
     try:
         HTTPServer(address, Handler).serve_forever()
